@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda de Contactos - William Silva | Ronaldo Ospina </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #e8eef2;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+
+        .header p {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .botones {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #7f8c8d;
+        }
+
+        .seccion {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .seccion h2 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: #2c3e50;
+            border-left: 3px solid #3498db;
+            padding-left: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 4px;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-family: inherit;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .contacto {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+
+        .contacto p {
+            margin: 4px 0;
+            font-size: 0.9rem;
+        }
+
+        .contacto strong {
+            color: #2c3e50;
+        }
+
+        .acciones {
+            margin-top: 8px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-editar {
+            background: #f39c12;
+            color: white;
+            padding: 5px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .btn-eliminar {
+            background: #e74c3c;
+            color: white;
+            padding: 5px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .btn-editar:hover {
+            background: #e67e22;
+        }
+
+        .btn-eliminar:hover {
+            background: #c0392b;
+        }
+
+        .mensaje {
+            margin-top: 10px;
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        .error {
+            background: #fde2e2;
+            color: #c0392b;
+            border: 1px solid #f5b7b1;
+        }
+
+        .exito {
+            background: #e8f8f5;
+            color: #27ae60;
+            border: 1px solid #a9dfbf;
+        }
+
+        .loading {
+            text-align: center;
+            color: #7f8c8d;
+            padding: 15px;
+        }
+
+        .oculto {
+            display: none !important;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-contenido {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 350px;
+            width: 90%;
+        }
+
+        .modal-contenido h3 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .modal-contenido input {
+            margin-bottom: 10px;
+        }
+
+        .modal-botones {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .modal-botones button {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .guardar {
+            background: #27ae60;
+            color: white;
+        }
+
+        .cancelar {
+            background: #95a5a6;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Agenda de Contactos</h1>
+        <p>Parcial - Moviles 1</p>
+    </div>
+
+    <div class="content">
+        <div class="botones">
+            <button class="btn btn-primary" id="btnCrear">Crear</button>
+            <button class="btn btn-primary" id="btnBuscar">Buscar</button>
+            <button class="btn btn-primary" id="btnListar">Lista</button>
+        </div>
+
+        <div id="formCrear" class="seccion oculto">
+            <h2>Crear nuevo contacto</h2>
+            <div class="form-group">
+                <label>Nombre:</label>
+                <input type="text" id="nombre" placeholder="Nombre completo">
+            </div>
+            <div class="form-group">
+                <label>Teléfono:</label>
+                <input type="text" id="telefono" placeholder="Teléfono">
+            </div>
+            <div class="form-group">
+                <label>Correo electrónico:</label>
+                <input type="email" id="email" placeholder="correo@ejemplo.com">
+            </div>
+            <div class="form-group">
+                <label>Dirección:</label>
+                <input type="text" id="direccion" placeholder="Dirección">
+            </div>
+            <button class="btn btn-primary" id="guardarBtn" style="width: 100%;">Guardar contacto</button>
+            <div id="mensajeCrear"></div>
+        </div>
+
+        <div id="formBuscar" class="seccion oculto">
+            <h2>Buscar contacto por ID</h2>
+            <div class="form-group">
+                <label>ID del contacto:</label>
+                <input type="number" id="idBuscar" placeholder="Ej: 1, 2, 3">
+            </div>
+            <button class="btn btn-primary" id="buscarBtn" style="width: 100%;">Buscar</button>
+            <div id="resultadoBuscar" style="margin-top: 15px;"></div>
+        </div>
+
+        <div id="listaContactos" class="seccion oculto">
+            <h2>Todos los contactos</h2>
+            <button class="btn btn-secondary" id="actualizarListaBtn" style="width: 100%; margin-bottom: 15px;">Actualizar lista</button>
+            <div id="contenedorLista"></div>
+        </div>
+    </div>
+</div>
+
+<div id="modalEditar" class="modal oculto">
+    <div class="modal-contenido">
+        <h3>Editar contacto</h3>
+        <input type="text" id="editNombre" placeholder="Nombre">
+        <input type="text" id="editTelefono" placeholder="Teléfono">
+        <input type="email" id="editEmail" placeholder="Correo electrónico">
+        <input type="text" id="editDireccion" placeholder="Dirección">
+        <div class="modal-botones">
+            <button id="cancelarEdicionBtn" class="cancelar">Cancelar</button>
+            <button id="guardarEdicionBtn" class="guardar">Guardar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const API_URL = "http://localhost:8080/api/contactos";
+    let contactoEditandoId = null;
+
+    document.getElementById("btnCrear").onclick = () => {
+        document.getElementById("formCrear").classList.remove("oculto");
+        document.getElementById("formBuscar").classList.add("oculto");
+        document.getElementById("listaContactos").classList.add("oculto");
+        document.getElementById("mensajeCrear").innerHTML = "";
+    };
+
+    document.getElementById("btnBuscar").onclick = () => {
+        document.getElementById("formBuscar").classList.remove("oculto");
+        document.getElementById("formCrear").classList.add("oculto");
+        document.getElementById("listaContactos").classList.add("oculto");
+        document.getElementById("resultadoBuscar").innerHTML = "";
+    };
+
+    document.getElementById("btnListar").onclick = () => {
+        document.getElementById("listaContactos").classList.remove("oculto");
+        document.getElementById("formCrear").classList.add("oculto");
+        document.getElementById("formBuscar").classList.add("oculto");
+        mostrarTodosLosContactos();
+    };
+
+    function mostrarContacto(contacto, conBotones = true) {
+        return `
+            <div class="contacto">
+                <p><strong>${escapeHtml(contacto.nombre)}</strong> (ID: ${contacto.id})</p>
+                <p>Teléfono: ${escapeHtml(contacto.telefono)}</p>
+                <p>Correo: ${escapeHtml(contacto.email)}</p>
+                <p>Dirección: ${escapeHtml(contacto.direccion)}</p>
+                ${conBotones ? `
+                    <div class="acciones">
+                        <button class="btn-editar" onclick="abrirModalEditar(${contacto.id})">Editar</button>
+                        <button class="btn-eliminar" onclick="eliminarContacto(${contacto.id})">Eliminar</button>
+                    </div>
+                ` : ''}
+            </div>
+        `;
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    document.getElementById("guardarBtn").onclick = async () => {
+        const nombre = document.getElementById("nombre").value.trim();
+        const telefono = document.getElementById("telefono").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const direccion = document.getElementById("direccion").value.trim();
+
+        if (!nombre || !telefono || !email || !direccion) {
+            document.getElementById("mensajeCrear").innerHTML = '<div class="mensaje error">Complete todos los campos</div>';
+            return;
+        }
+
+        const nuevoContacto = { nombre, telefono, email, direccion };
+
+        try {
+            const res = await fetch(API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(nuevoContacto)
+            });
+
+            if (!res.ok) throw new Error("Error al crear");
+
+            const data = await res.json();
+            document.getElementById("mensajeCrear").innerHTML = `<div class="mensaje exito">Contacto "${data.nombre}" creado con ID ${data.id}</div>`;
+
+            document.getElementById("nombre").value = "";
+            document.getElementById("telefono").value = "";
+            document.getElementById("email").value = "";
+            document.getElementById("direccion").value = "";
+
+        } catch (err) {
+            document.getElementById("mensajeCrear").innerHTML = `<div class="mensaje error">Error: ${err.message}</div>`;
+        }
+    };
+
+    document.getElementById("buscarBtn").onclick = async () => {
+        const id = document.getElementById("idBuscar").value.trim();
+
+        if (!id) {
+            document.getElementById("resultadoBuscar").innerHTML = '<div class="mensaje error">Ingrese un ID</div>';
+            return;
+        }
+
+        try {
+            const res = await fetch(`${API_URL}/${id}`);
+
+            if (!res.ok) {
+                if (res.status === 404) throw new Error("Contacto no encontrado");
+                throw new Error("Error en la búsqueda");
+            }
+
+            const data = await res.json();
+            document.getElementById("resultadoBuscar").innerHTML = mostrarContacto(data, true);
+
+        } catch (err) {
+            document.getElementById("resultadoBuscar").innerHTML = `<div class="mensaje error">${err.message}</div>`;
+        }
+    };
+
+    async function mostrarTodosLosContactos() {
+        const contenedor = document.getElementById("contenedorLista");
+        contenedor.innerHTML = '<div class="loading">Cargando...</div>';
+
+        try {
+            const res = await fetch(API_URL);
+            if (!res.ok) throw new Error("Error al cargar");
+
+            const data = await res.json();
+
+            if (data.length === 0) {
+                contenedor.innerHTML = '<div class="mensaje error">No hay contactos registrados</div>';
+                return;
+            }
+
+            let html = "";
+            for (let contacto of data) {
+                html += mostrarContacto(contacto, true);
+            }
+            contenedor.innerHTML = html;
+
+        } catch (err) {
+            contenedor.innerHTML = `<div class="mensaje error">Error: ${err.message}</div>`;
+        }
+    }
+
+    window.abrirModalEditar = async (id) => {
+        try {
+            const res = await fetch(`${API_URL}/${id}`);
+            if (!res.ok) throw new Error("Contacto no encontrado");
+
+            const contacto = await res.json();
+            contactoEditandoId = id;
+
+            document.getElementById("editNombre").value = contacto.nombre;
+            document.getElementById("editTelefono").value = contacto.telefono;
+            document.getElementById("editEmail").value = contacto.email;
+            document.getElementById("editDireccion").value = contacto.direccion;
+
+            document.getElementById("modalEditar").classList.remove("oculto");
+
+        } catch (err) {
+            alert("Error: " + err.message);
+        }
+    };
+
+    document.getElementById("guardarEdicionBtn").onclick = async () => {
+        const nombre = document.getElementById("editNombre").value.trim();
+        const telefono = document.getElementById("editTelefono").value.trim();
+        const email = document.getElementById("editEmail").value.trim();
+        const direccion = document.getElementById("editDireccion").value.trim();
+
+        if (!nombre || !telefono || !email || !direccion) {
+            alert("Complete todos los campos");
+            return;
+        }
+
+        const contactoActualizado = { nombre, telefono, email, direccion };
+
+        try {
+            const res = await fetch(`${API_URL}/${contactoEditandoId}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(contactoActualizado)
+            });
+
+            if (!res.ok) throw new Error("Error al actualizar");
+
+            alert("Contacto actualizado correctamente");
+            document.getElementById("modalEditar").classList.add("oculto");
+            mostrarTodosLosContactos();
+            document.getElementById("resultadoBuscar").innerHTML = "";
+
+        } catch (err) {
+            alert("Error: " + err.message);
+        }
+    };
+
+    document.getElementById("cancelarEdicionBtn").onclick = () => {
+        document.getElementById("modalEditar").classList.add("oculto");
+        contactoEditandoId = null;
+    };
+
+    window.eliminarContacto = async (id) => {
+        if (!confirm(`¿Eliminar contacto ID ${id}?`)) return;
+
+        try {
+            const res = await fetch(`${API_URL}/${id}`, { method: "DELETE" });
+            if (!res.ok) throw new Error("Error al eliminar");
+
+            alert("Contacto eliminado");
+            mostrarTodosLosContactos();
+            document.getElementById("resultadoBuscar").innerHTML = "";
+
+        } catch (err) {
+            alert("Error: " + err.message);
+        }
+    };
+
+    document.getElementById("actualizarListaBtn").onclick = mostrarTodosLosContactos;
+</script>
+</body>
+</html>
